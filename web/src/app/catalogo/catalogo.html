@@ -1,0 +1,121 @@
+<div class="grade" [class.com-carrinho]="podeComprar()">
+  <section>
+    <h1>Catálogo</h1>
+    <div class="filtros">
+      <label>
+        Buscar
+        <input
+          type="search"
+          placeholder="Nome ou código"
+          #busca
+          (input)="filtrar({ busca: busca.value })"
+        />
+      </label>
+      <label>
+        Categoria
+        <select #cat (change)="filtrar({ categoria: cat.value })">
+          <option value="">Todas</option>
+          @for (c of categorias(); track c) {
+            <option [value]="c">{{ c }}</option>
+          }
+        </select>
+      </label>
+    </div>
+    @if (erro()) {
+      <p class="erro" role="alert">{{ erro() }}</p>
+    }
+
+    @if (resultado(); as r) {
+      <div class="produtos">
+        @for (p of r.itens; track p.id) {
+          <article class="cartao">
+            <p class="suave codigo">{{ p.codigo }} · {{ p.categoria }}</p>
+            <h2>{{ p.nome }}</h2>
+            <p class="preco">
+              {{ p.faixas[0].precoCentavos | reais }}
+              @if (p.faixas[0].precoCentavos < p.tabelaCentavos) {
+                <s>{{ p.tabelaCentavos | reais }}</s>
+              }
+            </p>
+            @if (p.faixas.length > 1) {
+              <p class="suave faixas">
+                @for (f of p.faixas.slice(1); track f.minimo) {
+                  <span>{{ f.minimo }}+ un.: {{ f.precoCentavos | reais }}</span>
+                }
+              </p>
+            }
+            <p class="estoque" [class.erro]="p.estoque === 0">
+              {{ p.estoque ? p.estoque + ' em estoque' : 'Sem estoque' }}
+            </p>
+            @if (podeComprar()) {
+              <button type="button" [disabled]="p.estoque === 0" (click)="carrinho.adicionar(p)">
+                Adicionar
+              </button>
+            }
+          </article>
+        } @empty {
+          <p class="suave">Nenhum produto encontrado.</p>
+        }
+      </div>
+      @if (r.paginas > 1) {
+        <div class="paginas">
+          <button
+            type="button"
+            [disabled]="filtro().pagina <= 1"
+            (click)="irPara(filtro().pagina - 1)"
+          >
+            Anterior
+          </button>
+          <span>{{ filtro().pagina }} de {{ r.paginas }}</span>
+          <button
+            type="button"
+            [disabled]="filtro().pagina >= r.paginas"
+            (click)="irPara(filtro().pagina + 1)"
+          >
+            Próxima
+          </button>
+        </div>
+      }
+    }
+  </section>
+
+  @if (podeComprar()) {
+    <aside class="cartao" aria-label="Carrinho">
+      <h2>Seu pedido</h2>
+      @for (i of carrinho.itens(); track i.produto.id) {
+        <div class="item">
+          <span>{{ i.produto.nome }}</span>
+          <strong>{{ precoUnitario(i) * i.quantidade | reais }}</strong>
+          <input
+            type="number"
+            min="1"
+            [max]="i.produto.estoque"
+            [value]="i.quantidade"
+            [attr.aria-label]="'Quantidade de ' + i.produto.nome"
+            #qtd
+            (change)="
+              carrinho.definir(i.produto.id, qtd.valueAsNumber);
+              qtd.value = '' + carrinho.quantidade(i.produto.id)
+            "
+          />
+          <button type="button" class="remover" (click)="carrinho.remover(i.produto.id)">
+            Remover
+          </button>
+          @if (precoUnitario(i) < i.produto.faixas[0].precoCentavos) {
+            <p class="economia">Desconto por quantidade: {{ precoUnitario(i) | reais }} cada</p>
+          }
+        </div>
+      } @empty {
+        <p class="suave">Adicione produtos do catálogo.</p>
+      }
+      @if (carrinho.itens().length) {
+        <p class="total">
+          Total <strong>{{ carrinho.totalCentavos() | reais }}</strong>
+        </p>
+        <button type="button" class="principal" [disabled]="enviando()" (click)="finalizar()">
+          Enviar pedido
+        </button>
+      }
+    </aside>
+  }
+</div>

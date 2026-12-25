@@ -1,0 +1,63 @@
+.topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 18px;
+}
+details {
+  margin-bottom: 12px;
+  padding: 14px 18px;
+}
+summary {
+  cursor: pointer;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.valor {
+  margin-left: auto;
+}
+.status {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 1px 10px;
+  border-radius: 4px;
+  background: var(--destaque);
+}
+.status.aprovado,
+.status.enviado {
+  background: #dbeafe;
+}
+.status.entregue {
+  background: #dcfce7;
+}
+.status.cancelado {
+  background: #fee4e2;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 14px;
+}
+th,
+td {
+  text-align: right;
+  padding: 7px 0 7px 12px;
+  border-bottom: 1px solid var(--linha);
+}
+th {
+  font-size: 13px;
+  color: var(--suave);
+  font-weight: 500;
+}
+th:first-child,
+td:first-child {
+  text-align: left;
+  padding-left: 0;
+}
+.acoes {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}

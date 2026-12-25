@@ -1,0 +1,79 @@
+<div class="topo">
+  <h1>Pedidos</h1>
+  <label>
+    Status
+    <select #s (change)="filtrar({ status: s.value, pagina: 1 })">
+      <option value="">Todos</option>
+      @for (x of status; track x) {
+        <option [value]="x">{{ nomes[x] }}</option>
+      }
+    </select>
+  </label>
+</div>
+@if (erro()) {
+  <p class="erro" role="alert">{{ erro() }}</p>
+}
+
+@if (resultado(); as r) {
+  @for (p of r.itens; track p.id) {
+    <details class="cartao">
+      <summary>
+        <strong>Pedido {{ p.id }}</strong>
+        <span class="status {{ p.status }}">{{ nomes[p.status] }}</span>
+        <span class="suave">{{ usuario()?.interno ? p.empresa : p.comprador }}</span>
+        <span class="suave">{{ p.criadoEm | date: 'dd/MM/yyyy HH:mm' }}</span>
+        <strong class="valor">{{ p.totalCentavos | reais }}</strong>
+      </summary>
+      <table>
+        <thead>
+          <tr>
+            <th>Produto</th>
+            <th>Qtd.</th>
+            <th>Preço</th>
+            <th>Subtotal</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (i of p.itens; track i.codigo) {
+            <tr>
+              <td>{{ i.nome }}</td>
+              <td>{{ i.quantidade }}</td>
+              <td>{{ i.precoCentavos | reais }}</td>
+              <td>{{ i.precoCentavos * i.quantidade | reais }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+      @if (p.proximos.length) {
+        <div class="acoes">
+          @for (n of p.proximos; track n) {
+            <button type="button" [class.principal]="n !== 'cancelado'" (click)="mudar(p, n)">
+              {{ acoes[n] }}
+            </button>
+          }
+        </div>
+      }
+    </details>
+  } @empty {
+    <p class="suave">Nenhum pedido por aqui.</p>
+  }
+  @if (r.paginas > 1) {
+    <div class="paginas">
+      <button
+        type="button"
+        [disabled]="filtro().pagina <= 1"
+        (click)="filtrar({ pagina: filtro().pagina - 1 })"
+      >
+        Anterior
+      </button>
+      <span>{{ filtro().pagina }} de {{ r.paginas }}</span>
+      <button
+        type="button"
+        [disabled]="filtro().pagina >= r.paginas"
+        (click)="filtrar({ pagina: filtro().pagina + 1 })"
+      >
+        Próxima
+      </button>
+    </div>
+  }
+}

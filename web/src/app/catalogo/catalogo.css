@@ -1,0 +1,93 @@
+.grade.com-carrinho {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 28px;
+  align-items: start;
+}
+.filtros {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 14px;
+  margin: 16px 0 20px;
+}
+.produtos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 16px;
+}
+article {
+  padding: 16px;
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  grid-template-rows: auto 1fr;
+}
+article h2 {
+  font-size: 16px;
+}
+.codigo,
+.estoque {
+  font-size: 13px;
+}
+.preco {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--marca);
+}
+.preco s {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--suave);
+}
+aside {
+  padding: 18px;
+  display: grid;
+  gap: 14px;
+  position: sticky;
+  top: 84px;
+}
+aside h2 {
+  font-size: 18px;
+}
+.item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 10px;
+  align-items: center;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--linha);
+}
+.item input {
+  width: 84px;
+}
+.remover {
+  border: 0;
+  background: none;
+  color: var(--erro);
+  padding: 4px;
+  justify-self: end;
+}
+.total {
+  display: flex;
+  justify-content: space-between;
+  font-size: 17px;
+}
+@media (max-width: 860px) {
+  .grade.com-carrinho {
+    grid-template-columns: 1fr;
+  }
+  aside {
+    position: static;
+  }
+}
+.faixas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  font-size: 13px;
+}
+.economia {
+  grid-column: 1 / -1;
+  font-size: 13px;
+  color: var(--marca);
+}
